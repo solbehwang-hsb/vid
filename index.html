@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>황솔비 — Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: oklch(0.972 0.006 95);
+    --bg-2: oklch(0.948 0.008 95);
+    --ink: oklch(0.215 0.012 75);
+    --ink-soft: oklch(0.215 0.012 75 / 0.58);
+    --ink-faint: oklch(0.215 0.012 75 / 0.32);
+    --line: oklch(0.215 0.012 75 / 0.16);
+    --line-strong: oklch(0.215 0.012 75 / 0.85);
+    --accent: oklch(0.605 0.205 31);
+    --sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --mono: "Space Mono", ui-monospace, monospace;
+    --maxw: 1180px;
+    --gutter: clamp(20px, 5vw, 76px);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    font-feature-settings: "ss01", "cv01";
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding-inline: var(--gutter); }
+
+  .mono {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in oklab, var(--bg) 86%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar .wrap {
+    display: flex; align-items: baseline; justify-content: space-between;
+    height: 58px;
+  }
+  .topbar .brand { font-weight: 700; letter-spacing: -0.01em; font-size: 14px; }
+  .topbar .brand span { color: var(--ink-faint); font-weight: 500; margin-left: 8px; letter-spacing: 0.04em; }
+  .topbar .mail { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; position: relative; }
+  .topbar .mail::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px;
+    background: var(--line-strong); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .topbar .mail:hover::after { transform: scaleX(1); }
+
+  /* ---------- hero ---------- */
+  .hero { padding-top: clamp(56px, 12vh, 130px); padding-bottom: clamp(44px, 9vh, 96px); }
+  .hero .eyebrow { display: flex; gap: 22px; align-items: center; margin-bottom: clamp(28px, 6vh, 60px); }
+  .hero .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+
+  .name {
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 0.9;
+    font-size: clamp(72px, 17vw, 240px);
+  }
+  .name .en {
+    display: block;
+    font-size: clamp(20px, 3.6vw, 46px);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink-soft);
+    margin-top: clamp(14px, 2.6vh, 28px);
+    line-height: 1;
+  }
+  .name .en em { font-style: normal; color: var(--ink); }
+
+  .lede {
+    margin-top: clamp(34px, 7vh, 72px);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 22px;
+    border-top: 1px solid var(--line);
+    padding-top: 26px;
+  }
+  .lede .focus {
+    font-size: clamp(18px, 2vw, 23px);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    max-width: 30ch;
+    text-wrap: pretty;
+    line-height: 1.42;
+  }
+  .lede .tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+  .tag {
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    border: 1px solid var(--line); border-radius: 100px; padding: 7px 13px; color: var(--ink-soft);
+    transition: border-color .3s, color .3s;
+  }
+  .tag:hover { border-color: var(--line-strong); color: var(--ink); }
+
+  @media (min-width: 820px) {
+    .lede { grid-template-columns: 1.1fr 1fr; align-items: start; }
+    .lede .tags { justify-content: flex-end; }
+  }
+
+  /* ---------- section frame ---------- */
+  .section { border-top: 1px solid var(--line); padding-block: clamp(44px, 8vh, 92px); }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: clamp(30px, 5vh, 54px); }
+  .sec-head .idx { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--accent); }
+  .sec-head h2 { font-size: clamp(13px, 1.4vw, 15px); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+
+  /* ---------- meta grid ---------- */
+  .meta { display: grid; grid-template-columns: 1fr; gap: 0; }
+  .meta-row {
+    display: grid; grid-template-columns: 1fr; gap: 6px 24px;
+    padding: 22px 0; border-bottom: 1px solid var(--line);
+  }
+  .meta-row:first-child { border-top: 1px solid var(--line); }
+  .meta-row .label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-faint); }
+  .meta-row .val { font-size: clamp(19px, 2.2vw, 27px); font-weight: 600; letter-spacing: -0.015em; }
+  .meta-row .val .sub { display: block; font-size: 14px; font-weight: 500; color: var(--ink-soft); letter-spacing: 0; margin-top: 3px; }
+  @media (min-width: 720px) {
+    .meta-row { grid-template-columns: 200px 1fr; align-items: baseline; padding: 26px 0; }
+  }
+
+  /* ---------- work ---------- */
+  .work-list { display: flex; flex-direction: column; }
+  .proj {
+    display: grid; grid-template-columns: 1fr auto; gap: 18px 24px;
+    align-items: start;
+    padding: clamp(26px, 4.5vh, 44px) 0;
+    border-top: 1px solid var(--line);
+    position: relative;
+    transition: padding-left .4s cubic-bezier(.2,.7,.2,1);
+  }
+  .work-list .proj:last-child { border-bottom: 1px solid var(--line); }
+  .proj .pnum { font-family: var(--mono); font-size: 12px; color: var(--ink-faint); letter-spacing: 0.1em; grid-column: 1; }
+  .proj .pbody { grid-column: 1; }
+  .proj .ptitle {
+    font-size: clamp(24px, 3.4vw, 42px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08;
+    text-wrap: balance; transition: color .3s;
+  }
+  .proj .pdesc { margin-top: 12px; font-size: clamp(14px, 1.5vw, 16.5px); color: var(--ink-soft); max-width: 46ch; line-height: 1.5; text-wrap: pretty; }
+  .proj .pstack { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 7px; }
+  .proj .pstack span {
+    font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink-faint); border: 1px solid var(--line); padding: 5px 10px; border-radius: 4px;
+  }
+  .proj .parrow {
+    grid-column: 2; grid-row: 1 / span 2; align-self: start;
+    width: 50px; height: 50px; border: 1px solid var(--line); border-radius: 50%;
+    display: grid; place-items: center; color: var(--ink-soft);
+    transition: background .35s, color .35s, border-color .35s, transform .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .proj .parrow svg { width: 17px; height: 17px; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .proj::before {
+    content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px;
+    background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform .4s cubic-bezier(.2,.7,.2,1);
+  }
+  @media (hover: hover) {
+    .proj:hover { padding-left: 24px; }
+    .proj:hover::before { transform: scaleY(1); }
+    .proj:hover .ptitle { color: var(--accent); }
+    .proj:hover .parrow { background: var(--ink); border-color: var(--ink); color: var(--bg); transform: rotate(0deg); }
+    .proj:hover .parrow svg { transform: translate(2px, -2px); }
+  }
+  @media (min-width: 720px) {
+    .proj { grid-template-columns: 52px 1fr auto; }
+    .proj .pnum { grid-column: 1; grid-row: 1; padding-top: 8px; }
+    .proj .pbody { grid-column: 2; }
+    .proj .parrow { grid-column: 3; grid-row: 1; }
+  }
+
+  /* ---------- footer ---------- */
+  .foot { border-top: 1px solid var(--line-strong); padding-block: clamp(48px, 9vh, 100px); }
+  .foot .big {
+    font-size: clamp(28px, 6vw, 76px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.04;
+  }
+  .foot .big a { position: relative; }
+  .foot .big a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0.08em; height: clamp(2px, 0.5vw, 5px);
+    background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .45s cubic-bezier(.2,.7,.2,1);
+  }
+  .foot .big a:hover::after { transform: scaleX(1); }
+  .foot .frow { margin-top: clamp(36px, 7vh, 64px); display: flex; flex-wrap: wrap; gap: 18px 40px; justify-content: space-between; align-items: baseline; }
+  .foot .frow .mono { color: var(--ink-faint); }
+
+  /* ---------- reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand">황솔비<span>SOLBI HWANG</span></div>
+      <a class="mail" href="mailto:solbehwang@gmail.com">solbehwang@gmail.com</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" data-screen-label="Hero">
+      <div class="wrap">
+        <div class="eyebrow reveal">
+          <span class="dot"></span>
+          <span class="mono">Portfolio — 2026</span>
+          <span class="mono" style="margin-left:auto">Data · Dashboard · Finance</span>
+        </div>
+        <h1 class="name reveal">황솔비<span class="en"><em>Solbi&nbsp;Hwang</em> &nbsp;/&nbsp; b.2004</span></h1>
+        <div class="lede">
+          <p class="focus reveal">공공데이터와 업무 데이터를 모아 보이는 대시보드로 옮기고, 반복되는 일은 자동화로 줄입니다.</p>
+          <div class="tags reveal">
+            <span class="tag">Data Dashboard</span>
+            <span class="tag">VOC Analytics</span>
+            <span class="tag">Automation</span>
+            <span class="tag">Asset Management</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- META: 경력 / 학력 / 연락처 -->
+    <section class="section" data-screen-label="Profile">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="idx">01</span>
+          <h2>Profile</h2>
+        </div>
+        <div class="meta">
+          <div class="meta-row reveal">
+            <span class="label">경력 / Experience</span>
+            <span class="val">칸서스 자산운용 인턴<span class="sub">Kansas Asset Management — Internship</span></span>
+          </div>
+          <div class="meta-row reveal">
+            <span class="label">학력 / Education</span>
+            <span class="val">UC Irvine 재학 중<span class="sub">University of California, Irvine</span></span>
+          </div>
+          <div class="meta-row reveal">
+            <span class="label">연락처 / Contact</span>
+            <span class="val"><a href="mailto:solbehwang@gmail.com" style="border-bottom:2px solid var(--line); padding-bottom:2px;">solbehwang@gmail.com</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section" data-screen-label="Selected Work">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="idx">02</span>
+          <h2>Selected Work</h2>
+        </div>
+        <div class="work-list">
+
+          <a class="proj reveal" href="https://krema-atq2.vercel.app/" target="_blank" rel="noopener">
+            <span class="pnum">01</span>
+            <span class="pbody">
+              <span class="ptitle">공공데이터 활용 청약 대시보드</span>
+              <span class="pdesc">공공데이터 포털 API를 끌어와 주택 청약 정보를 한 화면에서 비교·탐색할 수 있도록 정리한 데이터 대시보드.</span>
+              <span class="pstack"><span>Public Data API</span><span>Dashboard</span><span>Vercel</span></span>
+            </span>
+            <span class="parrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+
+          <a class="proj reveal" href="https://mail-dashboard-snowy-omega.vercel.app/login" target="_blank" rel="noopener">
+            <span class="pnum">02</span>
+            <span class="pbody">
+              <span class="ptitle">GWS 연동 VOC 수집·분석 대시보드</span>
+              <span class="pdesc">Google Workspace 메일을 연동해 고객의 소리(VOC)를 자동으로 수집하고, 추이와 유형을 분석해 보여주는 대시보드.</span>
+              <span class="pstack"><span>Google Workspace</span><span>VOC</span><span>Analytics</span></span>
+            </span>
+            <span class="parrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+
+          <a class="proj reveal" href="https://drive.google.com/drive/folders/1bCGP4UdEX-mFTw_MU3kHET9NRVVOQrdJ" target="_blank" rel="noopener">
+            <span class="pnum">03</span>
+            <span class="pbody">
+              <span class="ptitle">AI 정보 영상 자동화 샘플</span>
+              <span class="pdesc">정보 전달용 영상을 AI로 자동 생성하는 워크플로 실험 — 대본부터 화면 구성까지의 자동화 샘플 모음.</span>
+              <span class="pstack"><span>AI</span><span>Video</span><span>Automation</span></span>
+            </span>
+            <span class="parrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="foot" data-screen-label="Contact">
+      <div class="wrap">
+        <div class="big reveal">함께 일해요 —<br /><a href="mailto:solbehwang@gmail.com">solbehwang@gmail.com</a></div>
+        <div class="frow reveal">
+          <span class="mono">황솔비 · Solbi Hwang</span>
+          <span class="mono">Portfolio © 2026</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (e) { e.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+      els.forEach(function (e, i) {
+        e.style.transitionDelay = Math.min(i * 55, 280) + 'ms';
+        io.observe(e);
+      });
+    })();
+  </script>
+</body>
+</html>
